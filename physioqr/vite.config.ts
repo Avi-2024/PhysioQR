@@ -13,4 +13,7 @@ export default defineConfig({
     port: 3001,
     open: true,
   },
+  build: {
+    target: ['es2020', 'safari14', 'ios14'],
+  },
 })

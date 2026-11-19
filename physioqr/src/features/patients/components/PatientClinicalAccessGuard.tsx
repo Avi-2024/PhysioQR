@@ -28,6 +28,8 @@ export default function PatientClinicalAccessGuard({ children }: Props) {
     queryKey: ['patient-clinical-access'],
     queryFn: () => apiClient.get('/patients/me/clinical-access').then((response) => response.data),
     staleTime: 0,
+    retry: 2,
+    retryDelay: 1000,
     refetchOnMount: 'always',
     refetchOnWindowFocus: true,
   });

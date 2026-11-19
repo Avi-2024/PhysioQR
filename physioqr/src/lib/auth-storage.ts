@@ -1,7 +1,9 @@
+import { safeLocalStorage, safeSessionStorage } from './safe-storage';
+
 const ACCESS_TOKEN_KEY = 'rc_token';
 
 export const getAccessToken = (): string | null => {
-  const token = localStorage.getItem(ACCESS_TOKEN_KEY) || sessionStorage.getItem(ACCESS_TOKEN_KEY);
+  const token = safeLocalStorage.getItem(ACCESS_TOKEN_KEY) || safeSessionStorage.getItem(ACCESS_TOKEN_KEY);
   if (token === 'mock-jwt-token-xyz') {
     clearTokens();
     return null;
@@ -10,11 +12,11 @@ export const getAccessToken = (): string | null => {
 };
 
 export const setAccessToken = (token: string): void => {
-  localStorage.setItem(ACCESS_TOKEN_KEY, token);
-  sessionStorage.setItem(ACCESS_TOKEN_KEY, token);
+  safeLocalStorage.setItem(ACCESS_TOKEN_KEY, token);
+  safeSessionStorage.setItem(ACCESS_TOKEN_KEY, token);
 };
 
 export const clearTokens = (): void => {
-  localStorage.removeItem(ACCESS_TOKEN_KEY);
-  sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+  safeLocalStorage.removeItem(ACCESS_TOKEN_KEY);
+  safeSessionStorage.removeItem(ACCESS_TOKEN_KEY);
 };

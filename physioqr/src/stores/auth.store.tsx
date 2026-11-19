@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import type { AuthUser } from '@/types';
 import { clearTokens, getAccessToken, setAccessToken } from '@/lib/auth-storage';
+import { safeLocalStorage, safeSessionStorage } from '@/lib/safe-storage';
 import { queryClient } from '@/app/query-client';
 
 interface AuthContextType {
@@ -18,11 +19,11 @@ const USER_STORAGE_KEY = 'rc_user';
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUserState] = useState<AuthUser | null>(() => {
     if (!getAccessToken()) {
-      localStorage.removeItem(USER_STORAGE_KEY);
-      sessionStorage.removeItem(USER_STORAGE_KEY);
+      safeLocalStorage.removeItem(USER_STORAGE_KEY);
+      safeSessionStorage.removeItem(USER_STORAGE_KEY);
       return null;
     }
-    const stored = localStorage.getItem(USER_STORAGE_KEY) || sessionStorage.getItem(USER_STORAGE_KEY);
+    const stored = safeLocalStorage.getItem(USER_STORAGE_KEY) || safeSessionStorage.getItem(USER_STORAGE_KEY);
     if (stored) {
       try {
         return JSON.parse(stored);
@@ -36,26 +37,26 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const login = (userData: AuthUser, token: string) => {
     setAccessToken(token);
-    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
-    sessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
+    safeLocalStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
+    safeSessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
     setUserState(userData);
   };
 
   const logout = () => {
     clearTokens();
-    localStorage.removeItem(USER_STORAGE_KEY);
-    sessionStorage.removeItem(USER_STORAGE_KEY);
+    safeLocalStorage.removeItem(USER_STORAGE_KEY);
+    safeSessionStorage.removeItem(USER_STORAGE_KEY);
     queryClient.clear();
     setUserState(null);
   };
 
   const setUser = (userData: AuthUser | null) => {
     if (userData) {
-      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
-      sessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
+      safeLocalStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
+      safeSessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
     } else {
-      localStorage.removeItem(USER_STORAGE_KEY);
-      sessionStorage.removeItem(USER_STORAGE_KEY);
+      safeLocalStorage.removeItem(USER_STORAGE_KEY);
+      safeSessionStorage.removeItem(USER_STORAGE_KEY);
     }
     setUserState(userData);
   };

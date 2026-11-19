@@ -1,3 +1,5 @@
+import { safeSessionStorage } from './safe-storage';
+
 /**
  * Vite names lazy-route chunks with a content hash. A tab kept open across a
  * Vercel deployment can request a chunk that no longer exists.
@@ -70,7 +72,7 @@ export function handleDynamicImportPreloadError(event: Event, context: RecoveryC
 export function registerDynamicImportRecovery(): void {
   window.addEventListener('vite:preloadError', (event) => {
     handleDynamicImportPreloadError(event, {
-      storage: window.sessionStorage,
+      storage: safeSessionStorage,
       page: window.location.pathname + window.location.search,
       now: Date.now(),
       online: navigator.onLine,

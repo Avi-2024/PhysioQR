@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle, Copy, Stethoscope } from 'lucide-react';
-import { State, City } from 'country-state-city';
+import { State, City } from '@/lib/india-locations';
 import apiClient from '@/lib/api-client';
 
 const optionalNumber = (min: number, max: number) => z.preprocess(

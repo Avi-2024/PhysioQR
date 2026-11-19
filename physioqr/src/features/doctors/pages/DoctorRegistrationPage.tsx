@@ -15,7 +15,7 @@ import {
   AlertCircle,
   Clock,
 } from 'lucide-react';
-import { State, City } from 'country-state-city';
+import { State, City } from '@/lib/india-locations';
 import apiClient from '@/lib/api-client';
 import { Logo } from '@/components/brand/Logo';
 

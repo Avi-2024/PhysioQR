@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { getAccessToken, setAccessToken, clearTokens } from './auth-storage';
 import { shouldHandleUnauthorizedSession } from './auth-redirect-policy';
+import { safeLocalStorage, safeSessionStorage } from './safe-storage';
 
 const BASE_URL =
   (import.meta as unknown as { env?: Record<string, string> })
@@ -71,8 +72,8 @@ apiClient.interceptors.response.use(
 
     if (sessionUnauthorized) {
       clearTokens();
-      localStorage.removeItem('rc_user');
-      sessionStorage.removeItem('rc_user');
+      safeLocalStorage.removeItem('rc_user');
+      safeSessionStorage.removeItem('rc_user');
       window.location.href = '/login';
     }
 
