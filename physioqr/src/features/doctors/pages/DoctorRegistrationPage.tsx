@@ -14,6 +14,7 @@ import {
   DollarSign,
   AlertCircle,
   Clock,
+  ChevronDown,
 } from 'lucide-react';
 import { State, City } from '@/lib/india-locations';
 import apiClient from '@/lib/api-client';
@@ -456,46 +457,52 @@ export default function DoctorRegistrationPage() {
                 </FormField>
 
                 <FormField label="State" error={errors.state?.message}>
-                  <select
-                    {...stateRegister}
-                    onChange={(e) => {
-                      stateRegister.onChange(e);
-                      handleStateChange(e.target.value);
-                    }}
-                    className={inputClass}
-                  >
-                    <option value="">Select State (optional)</option>
-                    {indianStates.map((st) => (
-                      <option key={st.isoCode} value={st.name}>
-                        {st.name}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      {...stateRegister}
+                      onChange={(e) => {
+                        stateRegister.onChange(e);
+                        handleStateChange(e.target.value);
+                      }}
+                      className={selectClass}
+                    >
+                      <option value="">Select State (optional)</option>
+                      {indianStates.map((st) => (
+                        <option key={st.isoCode} value={st.name}>
+                          {st.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                  </div>
                 </FormField>
 
                 <FormField label="City" required error={errors.city?.message}>
                   {selectedStateCode && availableCities.length > 0 && !isCustomCity ? (
                     <div className="space-y-1.5">
-                      <select
-                        {...cityRegister}
-                        onChange={(e) => {
-                          if (e.target.value === '__custom__') {
-                            setIsCustomCity(true);
-                            setValue('city', '');
-                          } else {
-                            cityRegister.onChange(e);
-                          }
-                        }}
-                        className={inputClass}
-                      >
-                        <option value="">Select City</option>
-                        {availableCities.map((c) => (
-                          <option key={`${c.name}-${c.latitude || ''}`} value={c.name}>
-                            {c.name}
-                          </option>
-                        ))}
-                        <option value="__custom__">+ Other / Enter manually</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          {...cityRegister}
+                          onChange={(e) => {
+                            if (e.target.value === '__custom__') {
+                              setIsCustomCity(true);
+                              setValue('city', '');
+                            } else {
+                              cityRegister.onChange(e);
+                            }
+                          }}
+                          className={selectClass}
+                        >
+                          <option value="">Select City</option>
+                          {availableCities.map((c) => (
+                            <option key={`${c.name}-${c.latitude || ''}`} value={c.name}>
+                              {c.name}
+                            </option>
+                          ))}
+                          <option value="__custom__">+ Other / Enter manually</option>
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                      </div>
                       <div className="flex justify-end">
                         <button
                           type="button"
@@ -600,4 +607,5 @@ function FormField({
 }
 
 const inputClass =
-  'w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm text-neutral-900 focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600 disabled:bg-neutral-50 disabled:text-neutral-500';
+  'h-11 min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 leading-normal focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600 disabled:bg-neutral-50 disabled:text-neutral-500';
+const selectClass = `${inputClass} appearance-none pr-10 cursor-pointer`;

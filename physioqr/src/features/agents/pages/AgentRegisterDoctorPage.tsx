@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle, Copy, Stethoscope } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ChevronDown, Copy, Stethoscope } from 'lucide-react';
 import { State, City } from '@/lib/india-locations';
 import apiClient from '@/lib/api-client';
 
@@ -204,45 +204,51 @@ export default function AgentRegisterDoctorPage() {
             <input {...register('clinicName')} className={inputClass} placeholder="e.g. City Spine & Joint Clinic" />
           </Field>
           <Field label="State" error={errors.state?.message}>
-            <select
-              {...stateRegister}
-              onChange={(e) => {
-                stateRegister.onChange(e);
-                handleStateChange(e.target.value);
-              }}
-              className={inputClass}
-            >
-              <option value="">Select State (optional)</option>
-              {indianStates.map((st) => (
-                <option key={st.isoCode} value={st.name}>
-                  {st.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                {...stateRegister}
+                onChange={(e) => {
+                  stateRegister.onChange(e);
+                  handleStateChange(e.target.value);
+                }}
+                className={selectClass}
+              >
+                <option value="">Select State (optional)</option>
+                {indianStates.map((st) => (
+                  <option key={st.isoCode} value={st.name}>
+                    {st.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+            </div>
           </Field>
           <Field label="City" required error={errors.city?.message}>
             {selectedStateCode && availableCities.length > 0 && !isCustomCity ? (
               <div className="space-y-1.5">
-                <select
-                  {...cityRegister}
-                  onChange={(e) => {
-                    if (e.target.value === '__custom__') {
-                      setIsCustomCity(true);
-                      setValue('city', '');
-                    } else {
-                      cityRegister.onChange(e);
-                    }
-                  }}
-                  className={inputClass}
-                >
-                  <option value="">Select City</option>
-                  {availableCities.map((city) => (
-                    <option key={`${city.name}-${city.latitude || ''}`} value={city.name}>
-                      {city.name}
-                    </option>
-                  ))}
-                  <option value="__custom__">+ Other / Enter manually</option>
-                </select>
+                <div className="relative">
+                  <select
+                    {...cityRegister}
+                    onChange={(e) => {
+                      if (e.target.value === '__custom__') {
+                        setIsCustomCity(true);
+                        setValue('city', '');
+                      } else {
+                        cityRegister.onChange(e);
+                      }
+                    }}
+                    className={selectClass}
+                  >
+                    <option value="">Select City</option>
+                    {availableCities.map((city) => (
+                      <option key={`${city.name}-${city.latitude || ''}`} value={city.name}>
+                        {city.name}
+                      </option>
+                    ))}
+                    <option value="__custom__">+ Other / Enter manually</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                </div>
                 <div className="flex justify-end">
                   <button
                     type="button"
@@ -298,10 +304,13 @@ export default function AgentRegisterDoctorPage() {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="Payment Model" required error={errors.revenueModel?.message}>
-            <select {...register('revenueModel')} className={inputClass}>
-              <option value="split">Split Model</option>
-              <option value="platform_fee">Platform Fee</option>
-            </select>
+            <div className="relative">
+              <select {...register('revenueModel')} className={selectClass}>
+                <option value="split">Split Model</option>
+                <option value="platform_fee">Platform Fee</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+            </div>
           </Field>
           <Field label="Patient Price (₹)" required error={errors.requestedPatientFee?.message}>
             <input {...register('requestedPatientFee')} type="number" min="1" max="100000" step="1" className={inputClass} placeholder="e.g. 999" />
@@ -310,10 +319,13 @@ export default function AgentRegisterDoctorPage() {
           {revenueModel === 'split' && (
             <>
               <Field label="Doctor Commission Type" required error={errors.requestedFeeShareType?.message}>
-                <select {...register('requestedFeeShareType')} className={inputClass}>
-                  <option value="percentage">Percentage (%)</option>
-                  <option value="fixed">Fixed Amount (₹)</option>
-                </select>
+                <div className="relative">
+                  <select {...register('requestedFeeShareType')} className={selectClass}>
+                    <option value="percentage">Percentage (%)</option>
+                    <option value="fixed">Fixed Amount (₹)</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                </div>
               </Field>
               {commissionType === 'fixed' ? (
                 <Field label="Doctor Commission (₹)" required error={errors.requestedFixedFeeShareAmount?.message}>
@@ -340,7 +352,8 @@ export default function AgentRegisterDoctorPage() {
   );
 }
 
-const inputClass = 'min-h-11 w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-500';
+const inputClass = 'h-11 min-h-11 w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm leading-normal text-neutral-900 outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-500';
+const selectClass = `${inputClass} appearance-none pr-10 cursor-pointer`;
 function Field({ label, error, required, wide, children }: { label: string; error?: string; required?: boolean; wide?: boolean; children: ReactNode }) {
   return (
     <label className={wide ? 'sm:col-span-2 block' : 'block'}>
